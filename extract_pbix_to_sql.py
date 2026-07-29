@@ -17,12 +17,35 @@ except ImportError:
     raise
 
 
+class ColoredFormatter(logging.Formatter):
+    COLORS = {
+        'START': '\033[94m',      # blue
+        'OK': '\033[92m',         # green
+        'FINISH': '\033[92m',     # green
+        'ERROR': '\033[91m',      # red
+        'LIVE': '\033[93m',       # yellow
+        'NOMODEL': '\033[93m',    # yellow
+        'FAIL': '\033[91m',       # red
+        'INSERT': '\033[96m',     # cyan
+        'DELETE': '\033[96m',     # cyan
+    }
+    RESET = '\033[0m'
+
+    def format(self, record):
+        kind = record.__dict__.get('kind', 'INFO')
+        color = self.COLORS.get(kind, '')
+        if color:
+            record.msg = f"{color}{record.msg}{self.RESET}"
+        return super().format(record)
+
+
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s",
+    format="%(asctime)s [%(message)s",
     handlers=[logging.StreamHandler(sys.stdout)],
 )
 log = logging.getLogger("pbix_extractor")
+log.handlers[0].setFormatter(ColoredFormatter("%(asctime)s [%(message)s"))
 
 
 # Helpers
@@ -35,27 +58,6 @@ def sha256_of_file(path: Path, chunk_size: int = 1024 * 1024) -> str:
     return h.hexdigest()
 
 
-def df_col(df: pd.DataFrame, *candidates: str) -> Optional[str]:
-    """Return the first column name in `df` that matches one of `candidates`
-    (case-insensitive), or None if none exist. Used because pbixray's exact
-    dataframe column names can vary slightly between versions."""
-    lower_map = {c.lower(): c for c in df.columns}
-    for cand in candidates:
-        if cand.lower() in lower_map:
-            return lower_map[cand.lower()]
-    return None
-
-
-def safe_get(df: pd.DataFrame, row, *candidates: str):
-    col = df_col(df, *candidates)
-    if col is None:
-        return None
-    val = row[col]
-    if pd.isna(val):
-        return None
-    return val
-
-
 def df_to_json(df: Optional[pd.DataFrame]) -> Optional[str]:
     if df is None or not isinstance(df, pd.DataFrame) or df.empty:
         return None
@@ -65,24 +67,45 @@ def df_to_json(df: Optional[pd.DataFrame]) -> Optional[str]:
 
 def safe_executemany(cursor, query: str, rows: list):
     """
-    Bypasses pyodbc batch type inference bugs.
-    Sorts rows so the most populated row comes first, helping SQL Server guess
-    the correct types. Falls back to row-by-row execution if it still fails.
+    Bypasses pyodbc batch type inference bugs with fast_executemany.
+    Scans ahead to find the true data type of each column and forces
+    pyodbc to use it, preventing it from incorrectly guessing 'float'
+    when the first row contains a None.
     """
     if not rows:
         return
-
-    # Trick 1: Sort rows so the row with the FEWEST 'None' values is at the top.
-    # This almost always guarantees pyodbc sees the real string/int types first.
-    rows_sorted = sorted(rows, key=lambda r: sum(val is None for val in r))
+    num_cols = len(rows[0])
+    
+    try:
+        sizes = []
+        for col_idx in range(num_cols):
+            # Find the first non-None value in this column across all rows
+            val = next((r[col_idx] for r in rows if r[col_idx] is not None), None)
+            if isinstance(val, str):
+                # Force string binding (0 length hints at max/varchar(max))
+                sizes.append((pyodbc.SQL_WVARCHAR, 0, 0))
+            elif isinstance(val, bool):
+                sizes.append(pyodbc.SQL_BIT)
+            elif isinstance(val, int):
+                sizes.append(pyodbc.SQL_BIGINT)
+            elif isinstance(val, float):
+                sizes.append(pyodbc.SQL_FLOAT)
+            else:
+                # If the column is completely empty across ALL rows
+                sizes.append(None)
+        cursor.setinputsizes(sizes)
+    except Exception:
+        pass
 
     try:
-        cursor.executemany(query, rows_sorted)
-    except pyodbc.Error:
-        # Trick 2: If mutually exclusive sparse columns still cause a crash,
-        # fall back to executing row-by-row, which completely avoids the batch inference issue.
-        for row in rows:
-            cursor.execute(query, row)
+        cursor.executemany(query, rows)
+    finally:
+        # Passing an array of `None`s tells pyodbc to forget our forced sizes
+        # and go back to normal behavior for the next cursor.execute() call.
+        try:
+            cursor.setinputsizes([None] * num_cols)
+        except Exception:
+            pass
 
 
 # SQL insert helpers
@@ -138,7 +161,7 @@ def clear_previous_extract(cursor, file_id: int):
     for table in (
         "ModelColumns", "ModelTables", "DaxMeasures", "DaxCalculatedTables",
         "PowerQueries", "MParameters", "ModelRelationships",
-        "ModelColumnStatistics", "ModelMetadata", "ModelRawExtracts",
+        "ModelMetadata", "ModelRawExtracts",
     ):
         cursor.execute(f"DELETE FROM dbo.{table} WHERE FileId = ?", file_id)
 
@@ -147,50 +170,32 @@ def insert_tables_and_columns(cursor, file_id: int, model: PBIXRay):
     schema_df = model.schema
     table_names = list(model.tables) if model.tables is not None else []
 
-    # Try to get row counts from statistics, keyed by table name
-    row_counts = {}
-    stats_df = getattr(model, "statistics", None)
-    if isinstance(stats_df, pd.DataFrame) and not stats_df.empty:
-        tname_col = df_col(stats_df, "TableName", "Table")
-        rows_col = df_col(stats_df, "RowCount", "Cardinality", "Rows")
-        if tname_col and rows_col:
-            for _, r in stats_df.iterrows():
-                row_counts.setdefault(r[tname_col], safe_get(stats_df, r, "RowCount", "Cardinality", "Rows"))
-
+    # Get calculated table names
     calc_table_names = set()
-    dax_tables_df = getattr(model, "dax_tables", None)
+    dax_tables_df = model.dax_tables
     if isinstance(dax_tables_df, pd.DataFrame) and not dax_tables_df.empty:
-        tname_col = df_col(dax_tables_df, "TableName", "Name")
-        if tname_col:
-            calc_table_names = set(dax_tables_df[tname_col].tolist())
+        calc_table_names = set(dax_tables_df["Name"].tolist())
 
     for t in table_names:
         cursor.execute(
             """
-            INSERT INTO dbo.ModelTables (FileId, TableName, IsCalculatedTable, TableRowCount)
-            VALUES (?, ?, ?, ?)
+            INSERT INTO dbo.ModelTables (FileId, TableName, IsCalculatedTable)
+            VALUES (?, ?, ?)
             """,
-            file_id, t, 1 if t in calc_table_names else 0, row_counts.get(t),
+            file_id, t, 1 if t in calc_table_names else 0,
         )
 
     if isinstance(schema_df, pd.DataFrame) and not schema_df.empty:
-        tname_col = df_col(schema_df, "TableName", "Table")
-        cname_col = df_col(schema_df, "ColumnName", "Column")
-        dtype_col = df_col(schema_df, "PandasDataType", "DataType", "Type")
-        hidden_col = df_col(schema_df, "IsHidden", "Hidden")
-        key_col = df_col(schema_df, "IsKey", "Key")
-        sortby_col = df_col(schema_df, "SortByColumn", "SortBy")
-
         rows = []
         for _, r in schema_df.iterrows():
             rows.append((
                 file_id,
-                r[tname_col] if tname_col else None,
-                r[cname_col] if cname_col else None,
-                str(r[dtype_col]) if dtype_col and not pd.isna(r[dtype_col]) else None,
-                bool(r[hidden_col]) if hidden_col and not pd.isna(r[hidden_col]) else None,
-                bool(r[key_col]) if key_col and not pd.isna(r[key_col]) else None,
-                r[sortby_col] if sortby_col and not pd.isna(r[sortby_col]) else None,
+                r["TableName"],
+                r["ColumnName"],
+                str(r["PandasDataType"]) if not pd.isna(r["PandasDataType"]) else None,
+                bool(r["IsHidden"]) if not pd.isna(r["IsHidden"]) else None,
+                bool(r["IsKey"]) if not pd.isna(r["IsKey"]) else None,
+                str(r["SortByColumn"]) if not pd.isna(r["SortByColumn"]) else None,
             ))
         safe_executemany(
             cursor,
@@ -204,26 +209,20 @@ def insert_tables_and_columns(cursor, file_id: int, model: PBIXRay):
 
 
 def insert_dax_measures(cursor, file_id: int, model: PBIXRay):
-    df = getattr(model, "dax_measures", None)
+    df = model.dax_measures
     if not isinstance(df, pd.DataFrame) or df.empty:
         return
-    tname_col = df_col(df, "TableName", "Table")
-    mname_col = df_col(df, "MeasureName", "Name")
-    expr_col = df_col(df, "Expression", "DAXExpression")
-    fmt_col = df_col(df, "FormatString", "Format")
-    hidden_col = df_col(df, "IsHidden", "Hidden")
-    desc_col = df_col(df, "Description")
 
     rows = []
     for _, r in df.iterrows():
         rows.append((
             file_id,
-            r[tname_col] if tname_col else None,
-            r[mname_col] if mname_col else None,
-            r[expr_col] if expr_col else None,
-            r[fmt_col] if fmt_col and not pd.isna(r[fmt_col]) else None,
-            bool(r[hidden_col]) if hidden_col and not pd.isna(r[hidden_col]) else None,
-            r[desc_col] if desc_col and not pd.isna(r[desc_col]) else None,
+            r.get("Table"),
+            r["Name"],
+            r.get("Expression"),
+            str(r["FormatString"]) if not pd.isna(r.get("FormatString")) else None,
+            bool(r["IsHidden"]) if not pd.isna(r.get("IsHidden")) else None,
+            str(r.get("Description")) if not pd.isna(r.get("Description")) else None,
         ))
     safe_executemany(
         cursor,
@@ -237,13 +236,10 @@ def insert_dax_measures(cursor, file_id: int, model: PBIXRay):
 
 
 def insert_dax_calculated_tables(cursor, file_id: int, model: PBIXRay):
-    df = getattr(model, "dax_tables", None)
+    df = model.dax_tables
     if not isinstance(df, pd.DataFrame) or df.empty:
         return
-    tname_col = df_col(df, "TableName", "Name")
-    expr_col = df_col(df, "Expression")
-    rows = [(file_id, r[tname_col] if tname_col else None,
-              r[expr_col] if expr_col else None) for _, r in df.iterrows()]
+    rows = [(file_id, r["Name"], r.get("Expression")) for _, r in df.iterrows()]
     safe_executemany(
         cursor,
         "INSERT INTO dbo.DaxCalculatedTables (FileId, TableName, Expression) VALUES (?, ?, ?)",
@@ -252,13 +248,10 @@ def insert_dax_calculated_tables(cursor, file_id: int, model: PBIXRay):
 
 
 def insert_power_query(cursor, file_id: int, model: PBIXRay):
-    df = getattr(model, "power_query", None)
+    df = model.power_query
     if not isinstance(df, pd.DataFrame) or df.empty:
         return
-    tname_col = df_col(df, "TableName", "Name")
-    expr_col = df_col(df, "Expression")
-    rows = [(file_id, r[tname_col] if tname_col else None,
-              r[expr_col] if expr_col else None) for _, r in df.iterrows()]
+    rows = [(file_id, r["Name"], r.get("Expression")) for _, r in df.iterrows()]
     safe_executemany(
         cursor,
         "INSERT INTO dbo.PowerQueries (FileId, TableName, Expression) VALUES (?, ?, ?)",
@@ -267,22 +260,18 @@ def insert_power_query(cursor, file_id: int, model: PBIXRay):
 
 
 def insert_m_parameters(cursor, file_id: int, model: PBIXRay):
-    df = getattr(model, "m_parameters", None)
+    df = model.m_parameters
     if not isinstance(df, pd.DataFrame) or df.empty:
         return
-    pname_col = df_col(df, "ParameterName", "Name")
-    desc_col = df_col(df, "Description")
-    expr_col = df_col(df, "Expression")
-    mod_col = df_col(df, "ModifiedTime", "ModifiedDate")
 
     rows = []
     for _, r in df.iterrows():
         rows.append((
             file_id,
-            r[pname_col] if pname_col else None,
-            r[desc_col] if desc_col and not pd.isna(r[desc_col]) else None,
-            r[expr_col] if expr_col else None,
-            r[mod_col] if mod_col and not pd.isna(r[mod_col]) else None,
+            r["Name"],
+            str(r.get("Description")) if not pd.isna(r.get("Description")) else None,
+            r.get("Expression"),
+            r.get("ModifiedTime"),
         ))
     safe_executemany(
         cursor,
@@ -295,69 +284,27 @@ def insert_m_parameters(cursor, file_id: int, model: PBIXRay):
 
 
 def insert_relationships(cursor, file_id: int, model: PBIXRay):
-    df = getattr(model, "relationships", None)
+    df = model.relationships
     if not isinstance(df, pd.DataFrame) or df.empty:
         return
-    from_t = df_col(df, "FromTableName", "FromTable")
-    from_c = df_col(df, "FromColumnName", "FromColumn")
-    to_t = df_col(df, "ToTableName", "ToTable")
-    to_c = df_col(df, "ToColumnName", "ToColumn")
-    card = df_col(df, "Cardinality")
-    xfilter = df_col(df, "CrossFilterDirection", "FilterDirection")
-    active = df_col(df, "IsActive", "Active")
 
     rows = []
     for _, r in df.iterrows():
         rows.append((
             file_id,
-            r[from_t] if from_t else None,
-            r[from_c] if from_c else None,
-            r[to_t] if to_t else None,
-            r[to_c] if to_c else None,
-            str(r[card]) if card and not pd.isna(r[card]) else None,
-            str(r[xfilter]) if xfilter and not pd.isna(r[xfilter]) else None,
-            bool(r[active]) if active and not pd.isna(r[active]) else None,
+            r["FromTableName"],
+            r["FromColumnName"],
+            r["ToTableName"],
+            r["ToColumnName"],
+            str(r["Cardinality"]) if not pd.isna(r["Cardinality"]) else None,
+            str(r["CrossFilterDirection"]) if not pd.isna(r.get("CrossFilterDirection")) else None,
+            bool(r["IsActive"]) if not pd.isna(r.get("IsActive")) else None,
         ))
     safe_executemany(
         cursor,
         """
         INSERT INTO dbo.ModelRelationships
             (FileId, FromTable, FromColumn, ToTable, ToColumn, Cardinality, CrossFilterDirection, IsActive)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        """,
-        rows,
-    )
-
-
-def insert_column_statistics(cursor, file_id: int, model: PBIXRay):
-    df = getattr(model, "statistics", None)
-    if not isinstance(df, pd.DataFrame) or df.empty:
-        return
-    tname_col = df_col(df, "TableName", "Table")
-    cname_col = df_col(df, "ColumnName", "Column")
-    card_col = df_col(df, "Cardinality")
-    total_col = df_col(df, "TotalSize", "TotalSizeBytes")
-    data_col = df_col(df, "DataSize", "DataSizeBytes")
-    dict_col = df_col(df, "DictionarySize", "DictionarySizeBytes")
-    enc_col = df_col(df, "Encoding")
-
-    rows = []
-    for _, r in df.iterrows():
-        rows.append((
-            file_id,
-            r[tname_col] if tname_col else None,
-            r[cname_col] if cname_col else None,
-            int(r[card_col]) if card_col and not pd.isna(r[card_col]) else None,
-            int(r[total_col]) if total_col and not pd.isna(r[total_col]) else None,
-            int(r[data_col]) if data_col and not pd.isna(r[data_col]) else None,
-            int(r[dict_col]) if dict_col and not pd.isna(r[dict_col]) else None,
-            str(r[enc_col]) if enc_col and not pd.isna(r[enc_col]) else None,
-        ))
-    safe_executemany(
-        cursor,
-        """
-        INSERT INTO dbo.ModelColumnStatistics
-            (FileId, TableName, ColumnName, Cardinality, TotalSizeBytes, DataSizeBytes, DictionarySizeBytes, Encoding)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """,
         rows,
@@ -389,7 +336,7 @@ def insert_raw_extracts(cursor, file_id: int, model: PBIXRay):
     so nothing structural is lost even across pbixray version differences."""
     extract_names = [
         "schema", "relationships", "dax_measures", "dax_tables",
-        "power_query", "m_parameters", "statistics",
+        "power_query", "m_parameters",
     ]
     rows = []
     for name in extract_names:
@@ -416,33 +363,31 @@ def process_file(conn: pyodbc.Connection, file_path: Path, on_disk: bool):
 
         model = PBIXRay(str(file_path), on_disk=on_disk)
         try:
-            log.info("START      insert_tables_and_columns <- %s", file_path)
+            log.info("START insert_tables_and_columns <- %s", file_path, extra={'kind': 'START'})
             insert_tables_and_columns(cursor, file_id, model)
-            log.info("START      insert_dax_measures <- %s", file_path)
+            log.info("START insert_dax_measures <- %s", file_path, extra={'kind': 'START'})
             insert_dax_measures(cursor, file_id, model)
-            log.info("START      insert_dax_calculated_tables <- %s", file_path)
+            log.info("START insert_dax_calculated_tables <- %s", file_path, extra={'kind': 'START'})
             insert_dax_calculated_tables(cursor, file_id, model)
-            log.info("START      insert_power_query <- %s", file_path)
+            log.info("START insert_power_query <- %s", file_path, extra={'kind': 'START'})
             insert_power_query(cursor, file_id, model)
-            log.info("START      insert_m_parameters <- %s", file_path)
+            log.info("START insert_m_parameters <- %s", file_path, extra={'kind': 'START'})
             insert_m_parameters(cursor, file_id, model)
-            log.info("START      insert_relationships <- %s", file_path)
+            log.info("START insert_relationships <- %s", file_path, extra={'kind': 'START'})
             insert_relationships(cursor, file_id, model)
-            log.info("START      insert_column_statistics <- %s", file_path)
-            insert_column_statistics(cursor, file_id, model)
-            log.info("START      insert_generic_metadata <- %s", file_path)
+            log.info("START insert_generic_metadata <- %s", file_path, extra={'kind': 'START'})
             insert_generic_metadata(cursor, file_id, model)
-            log.info("START      insert_raw_extracts <- %s", file_path)
+            log.info("START insert_raw_extracts <- %s", file_path, extra={'kind': 'START'})
             insert_raw_extracts(cursor, file_id, model)
         finally:
             close = getattr(model, "close", None)
             if callable(close):
                 close()
 
-        log.info("START      finalize_file_record")
+        log.info("FINISH finalize_file_record", extra={'kind': 'FINISH'})
         finalize_file_record(cursor, file_id, "Success")
         conn.commit()
-        log.info("OK      %s", file_path)
+        log.info("OK %s", file_path, extra={'kind': 'OK'})
         return True
 
     except LiveConnectionError as e:
@@ -450,21 +395,21 @@ def process_file(conn: pyodbc.Connection, file_path: Path, on_disk: bool):
         finalize_file_record(cursor, file_id, "LiveConnection",
                               f"connection_type={e.connection_type}, database={getattr(e, 'database_name', None)}")
         conn.commit()
-        log.warning("LIVE    %s (thin report, no embedded model: %s)", file_path, e.connection_type)
+        log.warning("LIVE %s (thin report, no embedded model: %s)", file_path, e.connection_type, extra={'kind': 'LIVE'})
         return False
 
     except NoEmbeddedModelError as e:
         conn.rollback()
         finalize_file_record(cursor, file_id, "NoModel", str(e))
         conn.commit()
-        log.warning("NOMODEL %s", file_path)
+        log.warning("NOMODEL %s", file_path, extra={'kind': 'NOMODEL'})
         return False
 
     except Exception as e:
         conn.rollback()
         finalize_file_record(cursor, file_id, "Error", f"{e}\n{traceback.format_exc()}")
         conn.commit()
-        log.error("FAIL    %s -> %s", file_path, e)
+        log.error("FAIL %s -> %s", file_path, e, extra={'kind': 'FAIL'})
         return False
 
 
@@ -494,7 +439,7 @@ def main():
         sys.exit(1)
 
     files = sorted(root.rglob(args.pattern))
-    log.info("Found %d file(s) under %s", len(files), root)
+    log.info("Found %d file(s) under %s", len(files), root, extra={'kind': 'INFO'})
     if not files:
         return
 
@@ -509,7 +454,7 @@ def main():
     success = errors = skipped = 0
     try:
         for i, file_path in enumerate(files, start=1):
-            log.info("[%d/%d] Processing %s", i, len(files), file_path.name)
+            log.info("[%d/%d] Processing %s", i, len(files), file_path.name, extra={'kind': 'INFO'})
             try:
                 # Check the boolean returned by process_file
                 is_success = process_file(conn, file_path, on_disk)
@@ -518,14 +463,14 @@ def main():
                 else:
                     errors += 1
             except Exception:
-                # This now only triggers if something completely fatal 
+                # This now only triggers if something completely fatal
                 # happens outside of the handled process_file logic
                 errors += 1
-                log.error("Unhandled error on %s:\n%s", file_path, traceback.format_exc())
+                log.error("Unhandled error on %s:\n%s", file_path, traceback.format_exc(), extra={'kind': 'ERROR'})
     finally:
         conn.close()
 
-    log.info("Done. success=%d errors=%d total=%d", success, errors, len(files))
+    log.info("Done. success=%d errors=%d total=%d", success, errors, len(files), extra={'kind': 'FINISH'})
 
 
 if __name__ == "__main__":

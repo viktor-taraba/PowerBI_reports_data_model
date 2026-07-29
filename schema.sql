@@ -126,23 +126,7 @@ CREATE TABLE dbo.ModelRelationships (
 CREATE INDEX IX_ModelRelationships_FileId ON dbo.ModelRelationships(FileId);
 GO
 
-/* ---------- 9. VertiPaq column-level statistics (sizes, cardinality) ---------- */
-IF OBJECT_ID('dbo.ModelColumnStatistics', 'U') IS NOT NULL DROP TABLE dbo.ModelColumnStatistics;
-CREATE TABLE dbo.ModelColumnStatistics (
-    ColumnStatId    INT IDENTITY(1,1) PRIMARY KEY,
-    FileId          INT NOT NULL FOREIGN KEY REFERENCES dbo.PbixFiles(FileId) ON DELETE CASCADE,
-    TableName       NVARCHAR(255) NULL,
-    ColumnName      NVARCHAR(255) NULL,
-    Cardinality     BIGINT NULL,
-    TotalSizeBytes  BIGINT NULL,
-    DataSizeBytes   BIGINT NULL,
-    DictionarySizeBytes BIGINT NULL,
-    Encoding        NVARCHAR(100) NULL
-);
-CREATE INDEX IX_ModelColumnStatistics_FileId ON dbo.ModelColumnStatistics(FileId);
-GO
-
-/* ---------- 10. Generic key/value metadata (model.metadata) ---------- */
+/* ---------- 9. Generic key/value metadata (model.metadata) ---------- */
 IF OBJECT_ID('dbo.ModelMetadata', 'U') IS NOT NULL DROP TABLE dbo.ModelMetadata;
 CREATE TABLE dbo.ModelMetadata (
     ModelMetadataId INT IDENTITY(1,1) PRIMARY KEY,
@@ -153,7 +137,7 @@ CREATE TABLE dbo.ModelMetadata (
 CREATE INDEX IX_ModelMetadata_FileId ON dbo.ModelMetadata(FileId);
 GO
 
-/* ---------- 11. Raw fallback: full JSON dump of every extracted dataframe ----------
+/* ---------- 10. Raw fallback: full JSON dump of every extracted dataframe ----------
    Guarantees no structural detail is lost even if a pbixray version
    exposes columns the typed tables above don't anticipate. */
 IF OBJECT_ID('dbo.ModelRawExtracts', 'U') IS NOT NULL DROP TABLE dbo.ModelRawExtracts;
