@@ -192,7 +192,47 @@ python extract_pbix_layout_draft.py "reports/Sales Report.pbix" --compact
 
 ## Testing
 
-There are no automated tests in the repository. To verify the extractor works:
+The project includes a comprehensive test suite with 60 tests across three modules.
+
+**Running Tests**
+
+Install test dependencies:
+```powershell
+uv pip install -e ".[dev]"
+```
+
+Run all tests:
+```powershell
+pytest
+```
+
+Run with coverage:
+```powershell
+pytest --cov=. --cov-report=html
+```
+
+**Test Structure**
+
+- `tests/conftest.py` — Shared pytest fixtures (temp files, mocks, environment cleanup)
+- `tests/test_config.py` — Configuration module (16 tests)
+  - `_get_bool()` environment variable parsing
+  - `Settings` dataclass and connection string generation
+  - `load_settings()` validation and defaults
+- `tests/test_extract_pbix_to_sql.py` — Main extraction utilities (28 tests)
+  - `sha256_of_file()` — file hashing
+  - `df_to_json()` — DataFrame serialization with type handling
+  - `safe_executemany()` — batch inserts with type inference
+  - `ColoredFormatter` — logging with ANSI colors
+- `tests/test_extract_pbix_layout_draft.py` — Layout extraction (16 tests)
+  - `PbixLayoutExtractor` initialization and file validation
+  - JSON extraction from zip archives (UTF-16/UTF-8)
+  - Layout parsing and visual element handling
+
+See `tests/README.md` for detailed testing documentation.
+
+**Manual Verification**
+
+To manually verify the extractor works:
 
 1. Ensure `schema.sql` has been run against your target SQL Server instance.
 2. Configure a test `.env` with a test database.
@@ -203,10 +243,11 @@ There are no automated tests in the repository. To verify the extractor works:
 
 - **New metadata extraction**: To add a new metadata type (e.g., a new pbixray attribute), follow the pattern:
   1. Add a new SQL table to `schema.sql` with a `FileId` foreign key and appropriate columns.
-  2. Write an `insert_*` function that extracts the dataframe from the model, maps column names via `df_col()`, and uses `safe_executemany()` for batch inserts.
+  2. Write an `insert_*` function that extracts the dataframe from the model and uses `safe_executemany()` for batch inserts.
   3. Call it from the main processing loop in `process_file()`.
   4. Optionally add a `DELETE FROM dbo.YourNewTable WHERE FileId = ?` to `clear_previous_extract()`.
   5. Optionally add the extract name to `insert_raw_extracts()` so a JSON fallback is always stored.
+  6. Write unit tests in the appropriate test file under `tests/` to ensure the new extraction function handles edge cases.
 
 - **SQL Server compatibility**: The DDL uses standard SQL Server syntax (IDENTITY, MERGE, SYSDATETIME, HASHBYTES). It has been tested on SQL Server 2019+ but should work on 2017+.
 
