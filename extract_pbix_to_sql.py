@@ -344,18 +344,8 @@ def insert_generic_metadata(cursor, file_id: int, model: PBIXRay):
     rows = []
     if isinstance(meta, pd.DataFrame) and not meta.empty:
         for _, r in meta.iterrows():
-            key = "unknown"
-            value = None
-            # Try to extract key from available columns
-            for col in ["Key", "Name", "MetadataKey"]:
-                if col in r.index and not pd.isna(r[col]):
-                    key = str(r[col])
-                    break
-            # Try to extract value from available columns
-            for col in ["Value", "MetadataValue"]:
-                if col in r.index and not pd.isna(r[col]):
-                    value = str(r[col])
-                    break
+            key = str(r["Key"]) if not pd.isna(r["Key"]) else "unknown"
+            value = str(r["Value"]) if not pd.isna(r["Value"]) else None
             rows.append((file_id, key, value))
     elif isinstance(meta, dict):
         for k, v in meta.items():
