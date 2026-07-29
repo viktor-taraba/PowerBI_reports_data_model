@@ -11,6 +11,7 @@ The tool scans a folder recursively for `.pbix` files, uses the `pbixray` packag
 - DAX measures and calculated tables
 - Power Query (M) code and M parameters
 - Model relationships (with cardinality and cross-filter direction)
+- Row-Level Security (RLS) definitions (tables, roles, filter expressions)
 - Generic metadata as key/value pairs
 - Full JSON dumps of all extracted dataframes as a safety net against pbixray version differences
 
@@ -37,6 +38,7 @@ Key functions handle category-specific extraction:
 - `insert_dax_measures()`, `insert_dax_calculated_tables()` — DAX definitions
 - `insert_power_query()`, `insert_m_parameters()` — Power Query (M) code
 - `insert_relationships()` — table relationships with cardinality and cross-filter direction
+- `insert_rls()` — Row-Level Security definitions (tables, roles, filter expressions)
 - `insert_generic_metadata()` — key/value metadata
 - `insert_raw_extracts()` — full JSON dumps
 
@@ -65,7 +67,7 @@ Environment variables:
 
 **`schema.sql`** — SQL Server DDL:
 - Creates `PbixMetadata` database (if not present)
-- Defines 10 tables:
+- Defines 11 tables:
   - `dbo.PbixFiles` — one row per scanned .pbix file; keyed on path hash
   - `dbo.ModelTables` — tables in the data model
   - `dbo.ModelColumns` — columns per table with data types and flags
@@ -74,6 +76,7 @@ Environment variables:
   - `dbo.PowerQueries` — Power Query (M) code per table
   - `dbo.MParameters` — M parameters
   - `dbo.ModelRelationships` — relationships with cardinality and filter direction
+  - `dbo.ModelRLS` — Row-Level Security definitions (tables, roles, filter expressions)
   - `dbo.ModelMetadata` — generic key/value metadata
   - `dbo.ModelRawExtracts` — full JSON dumps of extracted dataframes
 - All child tables cascade-delete on `FileId`

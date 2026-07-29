@@ -126,7 +126,22 @@ CREATE TABLE dbo.ModelRelationships (
 CREATE INDEX IX_ModelRelationships_FileId ON dbo.ModelRelationships(FileId);
 GO
 
-/* ---------- 9. Generic key/value metadata (model.metadata) ---------- */
+/* ---------- 9. Row-Level Security (RLS) definitions ---------- */
+IF OBJECT_ID('dbo.ModelRLS', 'U') IS NOT NULL DROP TABLE dbo.ModelRLS;
+CREATE TABLE dbo.ModelRLS (
+    RLSId           INT IDENTITY(1,1) PRIMARY KEY,
+    FileId          INT NOT NULL FOREIGN KEY REFERENCES dbo.PbixFiles(FileId) ON DELETE CASCADE,
+    TableName       NVARCHAR(255) NOT NULL,
+    RoleName        NVARCHAR(255) NOT NULL,
+    RoleDescription NVARCHAR(MAX) NULL,
+    FilterExpression NVARCHAR(MAX) NULL,
+    State           NVARCHAR(50) NULL,
+    MetadataPermission NVARCHAR(50) NULL
+);
+CREATE INDEX IX_ModelRLS_FileId ON dbo.ModelRLS(FileId);
+GO
+
+/* ---------- 10. Generic key/value metadata (model.metadata) ---------- */
 IF OBJECT_ID('dbo.ModelMetadata', 'U') IS NOT NULL DROP TABLE dbo.ModelMetadata;
 CREATE TABLE dbo.ModelMetadata (
     ModelMetadataId INT IDENTITY(1,1) PRIMARY KEY,
@@ -137,7 +152,7 @@ CREATE TABLE dbo.ModelMetadata (
 CREATE INDEX IX_ModelMetadata_FileId ON dbo.ModelMetadata(FileId);
 GO
 
-/* ---------- 10. Raw fallback: full JSON dump of every extracted dataframe ----------
+/* ---------- 11. Raw fallback: full JSON dump of every extracted dataframe ----------
    Guarantees no structural detail is lost even if a pbixray version
    exposes columns the typed tables above don't anticipate. */
 IF OBJECT_ID('dbo.ModelRawExtracts', 'U') IS NOT NULL DROP TABLE dbo.ModelRawExtracts;
