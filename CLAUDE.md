@@ -53,6 +53,21 @@ Helper utilities:
 - Constructs pyodbc connection strings with support for Windows auth and SQL auth
 - Validates required settings (e.g., `DB_SERVER`) and auth mode at load time
 
+**`extract_pbix_layout_draft.py`** — Report layout extraction (draft utility):
+- Extracts Power BI report structure from `.pbix` files without using pbixray
+- Parses `Report/Layout` JSON directly from the zip archive (UTF-16-LE encoded)
+- Captures: theme, pages, visual elements, element types, positions, and data mappings
+- Extracts `CreatedFromRelease` from report Metadata file
+- Outputs structured JSON with `_draft` suffix for versioning/draft tracking
+- Uses project's `ColoredFormatter` for consistent logging
+- Useful for documentation, layout analysis, and visual dependency mapping
+
+Usage:
+```powershell
+python extract_pbix_layout_draft.py <pbix_file> [output_file]
+python extract_pbix_layout_draft.py reports/Sales.pbix output/sales_metadata_draft.json
+```
+
 Environment variables:
 - `DB_DRIVER` — ODBC driver name (defaults to "ODBC Driver 18 for SQL Server")
 - `DB_SERVER` — required; SQL Server instance
@@ -132,6 +147,18 @@ python extract_pbix_to_sql.py --folder "D:\PowerBI\Reports" --pattern "Sales*.pb
 **Show help**:
 ```powershell
 python extract_pbix_to_sql.py --help
+```
+
+**Extract report layout and structure** (draft utility):
+```powershell
+# Single report
+python extract_pbix_layout_draft.py "reports/Sales Report.pbix"
+
+# With explicit output file
+python extract_pbix_layout_draft.py "reports/Sales Report.pbix" "output/sales_report_metadata.json"
+
+# Compact JSON output
+python extract_pbix_layout_draft.py "reports/Sales Report.pbix" --compact
 ```
 
 ## Key Implementation Details
