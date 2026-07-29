@@ -160,7 +160,7 @@ def clear_previous_extract(cursor, file_id: int):
     the script on an updated .pbix doesn't duplicate data."""
     for table in (
         "ModelColumns", "ModelTables", "DaxMeasures", "DaxCalculatedTables",
-        "PowerQueries", "MParameters", "ModelRelationships",
+        "PowerQueries", "MParameters", "ModelRelationships", "ModelRLS",
         "ModelMetadata", "ModelRawExtracts",
     ):
         cursor.execute(f"DELETE FROM dbo.{table} WHERE FileId = ?", file_id)
@@ -311,6 +311,33 @@ def insert_relationships(cursor, file_id: int, model: PBIXRay):
     )
 
 
+def insert_rls(cursor, file_id: int, model: PBIXRay):
+    df = model.rls
+    if not isinstance(df, pd.DataFrame) or df.empty:
+        return
+
+    rows = []
+    for _, r in df.iterrows():
+        rows.append((
+            file_id,
+            r["TableName"],
+            r["RoleName"],
+            str(r.get("RoleDescription")) if not pd.isna(r.get("RoleDescription")) else None,
+            str(r.get("FilterExpression")) if not pd.isna(r.get("FilterExpression")) else None,
+            str(r.get("State")) if not pd.isna(r.get("State")) else None,
+            str(r.get("MetadataPermission")) if not pd.isna(r.get("MetadataPermission")) else None,
+        ))
+    safe_executemany(
+        cursor,
+        """
+        INSERT INTO dbo.ModelRLS
+            (FileId, TableName, RoleName, RoleDescription, FilterExpression, State, MetadataPermission)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        """,
+        rows,
+    )
+
+
 def insert_generic_metadata(cursor, file_id: int, model: PBIXRay):
     meta = getattr(model, "metadata", None)
     rows = []
@@ -336,7 +363,7 @@ def insert_raw_extracts(cursor, file_id: int, model: PBIXRay):
     so nothing structural is lost even across pbixray version differences."""
     extract_names = [
         "schema", "relationships", "dax_measures", "dax_tables",
-        "power_query", "m_parameters",
+        "power_query", "m_parameters", "rls",
     ]
     rows = []
     for name in extract_names:
@@ -375,6 +402,8 @@ def process_file(conn: pyodbc.Connection, file_path: Path, on_disk: bool):
             insert_m_parameters(cursor, file_id, model)
             log.info("START insert_relationships <- %s", file_path, extra={'kind': 'START'})
             insert_relationships(cursor, file_id, model)
+            log.info("START insert_rls <- %s", file_path, extra={'kind': 'START'})
+            insert_rls(cursor, file_id, model)
             log.info("START insert_generic_metadata <- %s", file_path, extra={'kind': 'START'})
             insert_generic_metadata(cursor, file_id, model)
             log.info("START insert_raw_extracts <- %s", file_path, extra={'kind': 'START'})
