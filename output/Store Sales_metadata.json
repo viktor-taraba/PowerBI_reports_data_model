@@ -1,0 +1,2813 @@
+{
+  "sourceFile": "reports\\Store Sales.pbix",
+  "fileName": "Store Sales.pbix",
+  "layout": {
+    "theme": "Custom7392859928001402.json",
+    "id": 11079133,
+    "sections": [
+      {
+        "id": null,
+        "name": "5b4ba98b5ad7f12a9ec0",
+        "displayName": "Store Sales Overview",
+        "filters": "[]",
+        "ordinal": 0,
+        "elements": [
+          {
+            "id": null,
+            "position": {
+              "x": 30.453172205438065,
+              "y": 14.501510574018127,
+              "z": 0,
+              "width": 1834.4410876132931,
+              "height": 47.85498489425982
+            },
+            "configName": "532b8a7e14d3ea73b1ae",
+            "type": "textbox",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "paragraphs": [
+                      {
+                        "textRuns": [
+                          {
+                            "value": "STORE SALES",
+                            "textStyle": {
+                              "fontFamily": "Segoe (Bold)",
+                              "fontSize": "20px"
+                            }
+                          },
+                          {
+                            "value": " REPORT",
+                            "textStyle": {
+                              "fontFamily": "Segoe (Bold)",
+                              "fontSize": "15pt"
+                            }
+                          },
+                          {
+                            "value": " ",
+                            "textStyle": {
+                              "fontFamily": "Segoe (Bold)",
+                              "fontSize": "18pt"
+                            }
+                          },
+                          {
+                            "value": "Store Sales Overview",
+                            "textStyle": {
+                              "fontFamily": "Segoe UI"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 928.399545970488,
+              "y": 91.53234960272418,
+              "z": 1000,
+              "width": 952.372304199773,
+              "height": 414.0749148694665
+            },
+            "configName": "38794811295596005e46",
+            "type": "lineClusteredColumnComboChart",
+            "dataMappings": {
+              "Category": [
+                "Time.FiscalMonth"
+              ],
+              "Y2": [
+                "Sales.Total Sales Var %"
+              ],
+              "Y": [
+                "Sales.This Year Sales"
+              ]
+            },
+            "properties": {
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "axisType": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Categorical'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "fontFamily": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Top'"
+                        }
+                      }
+                    },
+                    "showTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "labelColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'9'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "metadata": "Sales.Total Sales Var %"
+                  }
+                }
+              ],
+              "valueAxis": [
+                {
+                  "properties": {
+                    "alignZeros": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "lineStyles": [
+                {
+                  "properties": {
+                    "showMarker": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 712.6447219069239,
+              "y": 540.4767309875142,
+              "z": 2000,
+              "width": 1168.127128263337,
+              "height": 499.0692395005675
+            },
+            "configName": "90b783da9212983cc321",
+            "type": "scatterChart",
+            "dataMappings": {
+              "Category": [
+                "select",
+                "select1"
+              ],
+              "Y": [
+                "select2"
+              ],
+              "X": [
+                "Sales.Total Sales Var %"
+              ],
+              "Size": [
+                "select4"
+              ]
+            },
+            "properties": {
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "axisType": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Categorical'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryLabels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Top'"
+                        }
+                      }
+                    },
+                    "showTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "labelColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'9'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "colorBorder": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "bubbles": [
+                {
+                  "properties": {
+                    "preventOverflow": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 246.26560726447218,
+              "y": 91.53234960272418,
+              "z": 3000,
+              "width": 655.9818388195232,
+              "height": 414.0749148694665
+            },
+            "configName": "fb8081e6d52d388aa6e6",
+            "type": "pieChart",
+            "dataMappings": {
+              "Category": [
+                "select"
+              ],
+              "Y": [
+                "select1"
+              ]
+            },
+            "properties": {
+              "labels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "fontFamily": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                        }
+                      }
+                    },
+                    "labelStyle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Data value, percent of total'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Right'"
+                        }
+                      }
+                    },
+                    "showTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "labelColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'9'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 47.070440519259414,
+              "y": 92.39753138965737,
+              "z": 4000,
+              "width": 167.36156629070015,
+              "height": 341.6965311768461
+            },
+            "configName": "0daa29e08e0484c1d161",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "Sales.This Year Sales",
+                "Sales.Last Year Sales",
+                "Store.New Stores"
+              ]
+            },
+            "properties": {
+              "layout": [
+                {
+                  "properties": {
+                    "orientation": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "1D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 30.510783200908058,
+              "y": 540.4767309875142,
+              "z": 5000,
+              "width": 653.8024971623155,
+              "height": 499.0692395005675
+            },
+            "configName": "ebbcabbdb44d4dfad1c9",
+            "type": "azureMap",
+            "dataMappings": {
+              "Category": [
+                "select"
+              ],
+              "Series": [
+                "select1"
+              ],
+              "Size": [
+                "select2"
+              ]
+            },
+            "properties": {
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Top'"
+                        }
+                      }
+                    },
+                    "showTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "labelColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'9'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryLabels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "mapControls": [
+                {
+                  "properties": {
+                    "defaultStyle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'grayscale_light'"
+                        }
+                      }
+                    },
+                    "showStylePicker": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "showNavigationControls": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "showSelectionControl": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "zoom": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "4.15D"
+                        }
+                      }
+                    },
+                    "centerLongitude": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "-81.06942749023438D"
+                        }
+                      }
+                    },
+                    "centerLatitude": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "37.21138971859661D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "bubbleLayer": [
+                {
+                  "properties": {
+                    "clusteringEnabled": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "clusteredBubbleRadius": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "21L"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": null,
+        "name": "79d3b4858617997a4e91",
+        "displayName": "District Monthly Sales",
+        "filters": "[]",
+        "ordinal": 1,
+        "elements": [
+          {
+            "id": null,
+            "position": {
+              "x": 29.33786078098472,
+              "y": 21.188455008488965,
+              "z": 1000,
+              "width": 1228.93039049236,
+              "height": 53.78607809847199
+            },
+            "configName": "bf078d6ba376e28849ad",
+            "type": "textbox",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "paragraphs": [
+                      {
+                        "textRuns": [
+                          {
+                            "value": "STORE SALES",
+                            "textStyle": {
+                              "fontFamily": "Segoe (Bold)",
+                              "fontSize": "20px"
+                            }
+                          },
+                          {
+                            "value": " REPORT",
+                            "textStyle": {
+                              "fontFamily": "Segoe (Bold)",
+                              "fontSize": "15pt"
+                            }
+                          },
+                          {
+                            "value": " ",
+                            "textStyle": {
+                              "fontFamily": "Segoe (Bold)",
+                              "fontSize": "18pt"
+                            }
+                          },
+                          {
+                            "value": "District Monthly Sales",
+                            "textStyle": {
+                              "fontFamily": "Segoe UI"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 1052.9831879123217,
+              "y": 109.83102787827197,
+              "z": 2000,
+              "width": 821.1176846137477,
+              "height": 934.4354117897425
+            },
+            "configName": "58c86370ca434141b855",
+            "type": "barChart",
+            "dataMappings": {
+              "Category": [
+                "Store.Chain",
+                "Store.Name"
+              ],
+              "Y": [
+                "Sales.TotalSales"
+              ]
+            },
+            "properties": {
+              "labels": [
+                {
+                  "properties": {
+                    "fontFamily": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "legend": [
+                {
+                  "properties": {
+                    "labelColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'9'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "axisType": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Categorical'"
+                        }
+                      }
+                    },
+                    "preferredCategoryWidth": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "28D"
+                        }
+                      }
+                    },
+                    "showAxisTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 29.63694403064482,
+              "y": 109.83102787827197,
+              "z": 3000,
+              "width": 1000.682698446478,
+              "height": 456.75760800170247
+            },
+            "configName": "910f842f2dff85c831f1",
+            "type": "lineClusteredColumnComboChart",
+            "dataMappings": {
+              "Category": [
+                "Time.FiscalMonth"
+              ],
+              "Y": [
+                "Sales.Last Year Sales",
+                "Sales.This Year Sales"
+              ],
+              "Y2": [
+                "Sales.Total Sales Variance %"
+              ]
+            },
+            "properties": {
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Top'"
+                        }
+                      }
+                    },
+                    "showTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "labelColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'9'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "axisType": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Categorical'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "fontFamily": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 0,
+                              "Percent": -0.1
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "metadata": "Sales.Last Year Sales"
+                  }
+                },
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 2,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "metadata": "Sales.This Year Sales"
+                  }
+                },
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "metadata": "Sales.Total Sales Variance %"
+                  }
+                }
+              ],
+              "lineStyles": [
+                {
+                  "properties": {
+                    "showMarker": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "valueAxis": [
+                {
+                  "properties": {
+                    "alignZeros": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 29.63694403064482,
+              "y": 599.7122792083422,
+              "z": 4000,
+              "width": 1000.682698446478,
+              "height": 444.5541604596723
+            },
+            "configName": "8283ff43059d7ba44783",
+            "type": "scatterChart",
+            "dataMappings": {
+              "Category": [
+                "Item.Category"
+              ],
+              "X": [
+                "Sales.Total Sales Variance %"
+              ],
+              "Y": [
+                "Sales.Avg $/Unit TY"
+              ],
+              "Size": [
+                "Sales.This Year Sales"
+              ]
+            },
+            "properties": {
+              "categoryLabels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Top'"
+                        }
+                      }
+                    },
+                    "showTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "labelColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'9'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "axisType": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Categorical'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "xAxisReferenceLine": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "displayName": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'X-Axis Constant Line 1'"
+                        }
+                      }
+                    },
+                    "lineColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 4,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "1"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": null,
+        "name": "1cd1c13994ca2e511ece",
+        "displayName": "New Stores",
+        "filters": "[{\"name\":\"6e3d3ef5bc142c58c9ae\",\"expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Sales\"}},\"Property\":\"This Year Sales\"}},\"type\":\"Categorical\",\"howCreated\":5}]",
+        "ordinal": 2,
+        "elements": [
+          {
+            "id": null,
+            "position": {
+              "x": 28.333333333333332,
+              "y": 434.4444444444444,
+              "z": 21002,
+              "width": 541.6666666666667,
+              "height": 605.5555555555555
+            },
+            "configName": "497d645a1e3efb1515e6"
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 14000,
+              "width": 541.6666666666667,
+              "height": 603.3333333333334
+            },
+            "configName": "f6bf96c007cdb22b9456",
+            "type": "waterfallChart",
+            "dataMappings": {
+              "Category": [
+                "select"
+              ],
+              "Y": [
+                "Sales.Total Sales Variance %"
+              ]
+            },
+            "properties": {
+              "categoryAxis": [
+                {
+                  "properties": {}
+                }
+              ],
+              "labels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "fontFamily": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                        }
+                      }
+                    },
+                    "labelPrecision": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "0L"
+                        }
+                      }
+                    },
+                    "labelPosition": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Auto'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Top'"
+                        }
+                      }
+                    },
+                    "showTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "labelColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'9'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 1.6666666666666667,
+              "y": 4.9730453080734005,
+              "z": 21001,
+              "width": 539.2588874038987,
+              "height": 600.5825102474822
+            },
+            "configName": "20ce1c75b70390413c90",
+            "type": "lineStackedColumnComboChart",
+            "dataMappings": {
+              "Category": [
+                "Time.FiscalMonth"
+              ],
+              "Y": [
+                "Sales.Last Year Sales"
+              ],
+              "Y2": [
+                "Sales.This Year Sales"
+              ]
+            },
+            "properties": {
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Top'"
+                        }
+                      }
+                    },
+                    "showTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "labelColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'9'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "axisType": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Categorical'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "fontFamily": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "lineStyles": [
+                {
+                  "properties": {
+                    "strokeWidth": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "3D"
+                        }
+                      }
+                    },
+                    "showMarker": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 1792.1634390295808,
+              "y": 1054.7265375611832,
+              "z": 6000,
+              "width": 127.26452436688658,
+              "height": 24.406895084060437
+            },
+            "configName": "a0799b0752141206b0dc",
+            "type": "textbox",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "paragraphs": [
+                      {
+                        "textRuns": [
+                          {
+                            "value": "obviEnce llc ©",
+                            "textStyle": {
+                              "fontFamily": "Segoe UI Light",
+                              "fontSize": "8pt"
+                            }
+                          }
+                        ],
+                        "horizontalTextAlignment": "right"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 94.88372093023256,
+              "y": 7.441860465116279,
+              "z": 8000,
+              "width": 1049.3023255813953,
+              "height": 39.06976744186046
+            },
+            "configName": "2f4a1a3ecdc37fafdba4",
+            "type": "textbox",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "paragraphs": [
+                      {
+                        "textRuns": [
+                          {
+                            "value": "STORE SALES",
+                            "textStyle": {
+                              "fontFamily": "Segoe (Bold)",
+                              "fontSize": "20px"
+                            }
+                          },
+                          {
+                            "value": " REPORT",
+                            "textStyle": {
+                              "fontFamily": "Segoe (Bold)",
+                              "fontSize": "15pt"
+                            }
+                          },
+                          {
+                            "value": " ",
+                            "textStyle": {
+                              "fontFamily": "Segoe (Bold)",
+                              "fontSize": "18pt"
+                            }
+                          },
+                          {
+                            "value": "New Stores",
+                            "textStyle": {
+                              "fontFamily": "Segoe UI"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 589.4356659142212,
+              "y": 78.01354401805868,
+              "z": 13000,
+              "width": 1302.392776523702,
+              "height": 960
+            },
+            "configName": "dad08023d1dfae6d02a7",
+            "type": "pivotTable",
+            "dataMappings": {
+              "Rows": [
+                "Store.Chain",
+                "Store.Name",
+                "Item.Buyer"
+              ],
+              "Values": [
+                "Sales.This Year Sales",
+                "Sales.Last Year Sales",
+                "Sales.Total Sales Var %",
+                "Sales.Total Sales Var"
+              ]
+            },
+            "properties": {
+              "grid": [
+                {
+                  "properties": {
+                    "outlineColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'#EDEDED'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "outlineWeight": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "3D"
+                        }
+                      }
+                    },
+                    "gridVertical": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "gridVerticalColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'#EDEDED'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "gridVerticalWeight": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "4D"
+                        }
+                      }
+                    },
+                    "gridHorizontal": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "gridHorizontalColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'#EDEDED'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "gridHorizontalWeight": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "3D"
+                        }
+                      }
+                    },
+                    "rowPadding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "2D"
+                        }
+                      }
+                    },
+                    "textSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "columnHeaders": [
+                {
+                  "properties": {
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontFamily": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'11'"
+                        }
+                      }
+                    },
+                    "backColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 0,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "wordWrap": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "autoSizeColumnWidth": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "outlineStyle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "4L"
+                        }
+                      }
+                    },
+                    "columnAdjustment": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'growToFit'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "rowHeaders": [
+                {
+                  "properties": {
+                    "backColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 0,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "steppedLayoutIndentation": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "26D"
+                        }
+                      }
+                    },
+                    "wordWrap": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "showExpandCollapseButtons": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "expandCollapseButtonsColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "expandCollapseButtonsSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'11'"
+                        }
+                      }
+                    },
+                    "outlineStyle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "2L"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "values": [
+                {
+                  "properties": {
+                    "fontColorPrimary": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "backColorPrimary": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'#f5f5f5'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontColorSecondary": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "backColorSecondary": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'#F6F6F6'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "bandedRowHeaders": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "valuesOnRow": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "outlineStyle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "0L"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "Conditional": {
+                              "Cases": [
+                                {
+                                  "Condition": {
+                                    "Comparison": {
+                                      "ComparisonKind": 2,
+                                      "Left": {
+                                        "Measure": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Entity": "Sales"
+                                            }
+                                          },
+                                          "Property": "Total Sales Var %"
+                                        }
+                                      },
+                                      "Right": {
+                                        "Literal": {
+                                          "Value": "0D"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "Value": {
+                                    "Literal": {
+                                      "Value": "'#3BB44A'"
+                                    }
+                                  }
+                                },
+                                {
+                                  "Condition": {
+                                    "Comparison": {
+                                      "ComparisonKind": 3,
+                                      "Left": {
+                                        "Measure": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Entity": "Sales"
+                                            }
+                                          },
+                                          "Property": "Total Sales Var %"
+                                        }
+                                      },
+                                      "Right": {
+                                        "Literal": {
+                                          "Value": "0D"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "Value": {
+                                    "Literal": {
+                                      "Value": "'#E81123'"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "data": [
+                      {
+                        "dataViewWildcard": {
+                          "matchingOption": 1
+                        }
+                      }
+                    ],
+                    "metadata": "Sales.Total Sales Var %"
+                  }
+                }
+              ],
+              "subTotals": [
+                {
+                  "properties": {}
+                },
+                {
+                  "properties": {
+                    "levelSubtotalEnabled": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "metadata": "Sales.SubCategory"
+                  }
+                },
+                {
+                  "properties": {
+                    "levelSubtotalEnabled": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "metadata": "Sales.Category"
+                  }
+                },
+                {
+                  "properties": {
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "backColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'#ffffff'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "applyToHeaders": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "Column"
+                  }
+                },
+                {
+                  "properties": {
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "backColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'#ffffff'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "applyToHeaders": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "Row"
+                  }
+                }
+              ],
+              "columnFormatting": [
+                {
+                  "properties": {
+                    "dataBars": {
+                      "positiveColor": {
+                        "solid": {
+                          "color": {
+                            "expr": {
+                              "Literal": {
+                                "Value": "'#D9D9D9'"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "negativeColor": {
+                        "solid": {
+                          "color": {
+                            "expr": {
+                              "Literal": {
+                                "Value": "'minColor'"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "axisColor": {
+                        "solid": {
+                          "color": {
+                            "expr": {
+                              "Literal": {
+                                "Value": "'#FFFFFF'"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "reverseDirection": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "false"
+                          }
+                        }
+                      },
+                      "hideText": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "false"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "metadata": "Sales.This Year Sales"
+                  }
+                },
+                {
+                  "properties": {
+                    "dataBars": {
+                      "positiveColor": {
+                        "solid": {
+                          "color": {
+                            "expr": {
+                              "Literal": {
+                                "Value": "'#D9D9D9'"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "negativeColor": {
+                        "solid": {
+                          "color": {
+                            "expr": {
+                              "Literal": {
+                                "Value": "'minColor'"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "axisColor": {
+                        "solid": {
+                          "color": {
+                            "expr": {
+                              "Literal": {
+                                "Value": "'#FFFFFF'"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "reverseDirection": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "false"
+                          }
+                        }
+                      },
+                      "hideText": {
+                        "expr": {
+                          "Literal": {
+                            "Value": "false"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "metadata": "Sales.Last Year Sales"
+                  }
+                },
+                {
+                  "properties": {
+                    "labelPrecision": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "0L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "metadata": "Sales.Total Sales Var %"
+                  }
+                }
+              ],
+              "rowTotal": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'15'"
+                        }
+                      }
+                    },
+                    "backColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 0,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "applyToHeaders": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "columnTotal": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'15'"
+                        }
+                      }
+                    },
+                    "backColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 0,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "applyToHeaders": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "general": [
+                {
+                  "properties": {
+                    "layout": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Compact'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "columnWidth": [
+                {
+                  "properties": {
+                    "value": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "383.2088174785572D"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "metadata": "Store.Chain"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 200.83333333333334,
+              "y": 78.33333333333334,
+              "z": 10000,
+              "width": 369.1666666666667,
+              "height": 322.5
+            },
+            "configName": "41e56c8db924e4b4a0a1",
+            "type": "gauge",
+            "dataMappings": {
+              "TargetValue": [
+                "Sales.Last Year Sales"
+              ],
+              "Y": [
+                "Sales.This Year Sales"
+              ]
+            },
+            "properties": {
+              "labels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "fontFamily": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'9'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "target": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "target": [
+                {
+                  "properties": {
+                    "fontFamily": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'10'"
+                        }
+                      }
+                    },
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "calloutValue": [
+                {
+                  "properties": {
+                    "labelDisplayUnits": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "1D"
+                        }
+                      }
+                    },
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 32.5,
+              "y": 340.83333333333337,
+              "z": 15000,
+              "width": 63.333333333333336,
+              "height": 60
+            },
+            "configName": "81059c232a536b0046a7",
+            "type": "image",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "imageUrl": {
+                      "expr": {
+                        "ResourcePackageItem": {
+                          "PackageName": "RegisteredResources",
+                          "PackageType": 1,
+                          "ItemName": "bar06114330545101687.png"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "image": [
+                {
+                  "properties": {
+                    "backgroundEnabled": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 108.33333333333334,
+              "y": 340.83333333333337,
+              "z": 19000,
+              "width": 63.333333333333336,
+              "height": 59.16666666666667
+            },
+            "configName": "7b01f9d0ad4a3c585af4",
+            "type": "image",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "imageUrl": {
+                      "expr": {
+                        "ResourcePackageItem": {
+                          "PackageName": "RegisteredResources",
+                          "PackageType": 1,
+                          "ItemName": "line-chart769759383509198.png"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "image": [
+                {
+                  "properties": {
+                    "backgroundEnabled": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 2.447418738049713,
+              "y": 201.91204588910134,
+              "z": 5000,
+              "width": 93.0019120458891,
+              "height": 39.15869980879541
+            },
+            "configName": "aff7b2a5d128baf251bb",
+            "type": "basicShape",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "shapeType": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'line'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "line": [
+                {
+                  "properties": {
+                    "lineColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'#ededed'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "rotation": [
+                {
+                  "properties": {
+                    "angle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "90D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 32.5,
+              "y": 78.33333333333334,
+              "z": 9000,
+              "width": 145,
+              "height": 243.33333333333334
+            },
+            "configName": "e5d3da7fe15930569334",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "Sales.TotalSalesTY"
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 31.62790697674419,
+              "y": 7.441860465116279,
+              "z": 21003,
+              "width": 46.51162790697675,
+              "height": 39.06976744186046
+            },
+            "configName": "bf96eeb00f650b781ab4",
+            "type": "actionButton",
+            "properties": {
+              "icon": [
+                {
+                  "properties": {
+                    "shapeType": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'back'"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": 68328899,
+        "name": "ReportSection01aea66d2f5e71021469",
+        "displayName": "Info Page",
+        "filters": "[{\"name\":\"Filter\",\"expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Sales\"}},\"Property\":\"TotalSales\"}},\"type\":\"Categorical\",\"howCreated\":5}]",
+        "ordinal": 3,
+        "elements": [
+          {
+            "id": null,
+            "position": {
+              "x": 111.62790697674419,
+              "y": 13.643410852713178,
+              "z": 0,
+              "width": 1154.7286821705427,
+              "height": 40.93023255813954
+            },
+            "configName": "4a7216259985e2715647",
+            "type": "textbox",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "paragraphs": [
+                      {
+                        "textRuns": [
+                          {
+                            "value": "STORE SALES REPORT",
+                            "textStyle": {
+                              "fontFamily": "Segoe (Bold)",
+                              "fontSize": "15pt"
+                            }
+                          },
+                          {
+                            "value": " ",
+                            "textStyle": {
+                              "fontFamily": "Segoe (Bold)",
+                              "fontSize": "18pt"
+                            }
+                          },
+                          {
+                            "value": "Detailed Info",
+                            "textStyle": {
+                              "fontFamily": "Segoe UI"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 29.767441860465116,
+              "y": 70.69767441860465,
+              "z": 3000,
+              "width": 1236.5891472868216,
+              "height": 631.3178294573643
+            },
+            "configName": "f5e94eca32c5e52ad068",
+            "type": "barChart",
+            "dataMappings": {
+              "Category": [
+                "Item.Category"
+              ],
+              "Y": [
+                "Sales.TotalSales"
+              ]
+            },
+            "properties": {
+              "labels": [
+                {
+                  "properties": {
+                    "fontFamily": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "legend": [
+                {
+                  "properties": {
+                    "labelColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'9'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "axisType": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Categorical'"
+                        }
+                      }
+                    },
+                    "preferredCategoryWidth": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "28D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 29.767441860465116,
+              "y": 13.643410852713178,
+              "z": 3001,
+              "width": 62.01550387596899,
+              "height": 40.93023255813954
+            },
+            "configName": "75feea1e07bb075a25cb",
+            "type": "actionButton",
+            "properties": {
+              "icon": [
+                {
+                  "properties": {
+                    "shapeType": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'back'"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": 68328898,
+        "name": "ReportSection38037f323b60531a9217",
+        "displayName": "Tooltip",
+        "filters": "[]",
+        "ordinal": 4,
+        "elements": [
+          {
+            "id": null,
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 1,
+              "width": 698,
+              "height": 359.82170542635663
+            },
+            "configName": "832f7ef35dde77d0fcb6",
+            "type": "treemap",
+            "dataMappings": {
+              "Group": [
+                "Store.Name"
+              ],
+              "Values": [
+                "Sales.TotalUnits"
+              ]
+            },
+            "properties": {
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "FillRule": {
+                              "Input": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Sales"
+                                    }
+                                  },
+                                  "Property": "TotalUnits"
+                                }
+                              },
+                              "FillRule": {
+                                "linearGradient2": {
+                                  "min": {
+                                    "color": {
+                                      "Literal": {
+                                        "Value": "'#a0d1ff'"
+                                      }
+                                    }
+                                  },
+                                  "max": {
+                                    "color": {
+                                      "Literal": {
+                                        "Value": "'#0d6abf'"
+                                      }
+                                    }
+                                  },
+                                  "nullColoringStrategy": {
+                                    "strategy": {
+                                      "Literal": {
+                                        "Value": "'asZero'"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "data": [
+                      {
+                        "dataViewWildcard": {
+                          "matchingOption": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "categoryLabels": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "6D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "totalElements": 26,
+    "totalSections": 5
+  },
+  "metadata": {
+    "version": "1.28",
+    "files": [
+      "Version",
+      "[Content_Types].xml",
+      "DiagramLayout",
+      "Report/Layout",
+      "Report/LinguisticSchema",
+      "Report/StaticResources/RegisteredResources/bar06114330545101687.png",
+      "Report/StaticResources/RegisteredResources/line-chart769759383509198.png",
+      "Report/StaticResources/RegisteredResources/Custom7392859928001402.json",
+      "Report/StaticResources/SharedResources/BaseThemes/Fluent2-CY26SU04.json",
+      "Settings",
+      "Metadata",
+      "DiagramState",
+      "Connections",
+      "SecurityBindings",
+      "DataModel",
+      "_rels/.rels",
+      "docProps/custom.xml"
+    ],
+    "fileCount": 17
+  }
+}

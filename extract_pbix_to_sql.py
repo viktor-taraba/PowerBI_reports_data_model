@@ -45,7 +45,8 @@ logging.basicConfig(
     handlers=[logging.StreamHandler(sys.stdout)],
 )
 log = logging.getLogger("pbix_extractor")
-log.handlers[0].setFormatter(ColoredFormatter("%(asctime)s [%(message)s"))
+if log.handlers:
+    log.handlers[0].setFormatter(ColoredFormatter("%(asctime)s [%(message)s"))
 
 
 # Helpers
@@ -342,11 +343,20 @@ def insert_generic_metadata(cursor, file_id: int, model: PBIXRay):
     meta = getattr(model, "metadata", None)
     rows = []
     if isinstance(meta, pd.DataFrame) and not meta.empty:
-        key_col = df_col(meta, "Key", "Name", "MetadataKey")
-        val_col = df_col(meta, "Value", "MetadataValue")
         for _, r in meta.iterrows():
-            rows.append((file_id, str(r[key_col]) if key_col else "unknown",
-                          str(r[val_col]) if val_col and not pd.isna(r[val_col]) else None))
+            key = "unknown"
+            value = None
+            # Try to extract key from available columns
+            for col in ["Key", "Name", "MetadataKey"]:
+                if col in r.index and not pd.isna(r[col]):
+                    key = str(r[col])
+                    break
+            # Try to extract value from available columns
+            for col in ["Value", "MetadataValue"]:
+                if col in r.index and not pd.isna(r[col]):
+                    value = str(r[col])
+                    break
+            rows.append((file_id, key, value))
     elif isinstance(meta, dict):
         for k, v in meta.items():
             rows.append((file_id, str(k), str(v)))

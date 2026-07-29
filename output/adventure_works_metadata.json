@@ -1,0 +1,1144 @@
+{
+  "sourceFile": "reports\\AdventureWorks Report.pbix",
+  "fileName": "AdventureWorks Report.pbix",
+  "layout": {
+    "theme": "Divergent",
+    "id": 0,
+    "sections": [
+      {
+        "id": 0,
+        "name": "ReportSection",
+        "displayName": "Exec Dashboard",
+        "filters": "[]",
+        "ordinal": 0,
+        "elements": [
+          {
+            "id": null,
+            "position": {
+              "x": 16,
+              "y": 288,
+              "z": 0,
+              "width": 208.00000000000003,
+              "height": 112
+            },
+            "configName": "fa4271680e340600730a",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "Measure Table.Total Returns"
+              ]
+            },
+            "properties": {
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'return-box.png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "return-box8378173624721303.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Fit'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Right'"
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    },
+                    "size": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "58L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "28D"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "accentBar": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 16,
+              "y": 16,
+              "z": 1000,
+              "width": 208.00000000000003,
+              "height": 112
+            },
+            "configName": "e0d998d84c01d6845b67",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "Measure Table.Total Orders"
+              ]
+            },
+            "properties": {
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'order.png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "order659374814818813.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Fit'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Right'"
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    },
+                    "size": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "58L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "28D"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "accentBar": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 16,
+              "y": 416,
+              "z": 2000,
+              "width": 208.00000000000003,
+              "height": 128
+            },
+            "configName": "e256ff91c92e54a9da2d",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "Measure Table.Total Revenue"
+              ]
+            },
+            "properties": {
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'capital.png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "capital7961189836441276.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Fit'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Right'"
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    },
+                    "size": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "58L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "28D"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "accentBar": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 784,
+              "y": 32,
+              "z": 3000,
+              "width": 80,
+              "height": 64
+            },
+            "configName": "780a9b493cd67b665770",
+            "type": "image",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "imageUrl": {
+                      "expr": {
+                        "ResourcePackageItem": {
+                          "PackageName": "RegisteredResources",
+                          "PackageType": 1,
+                          "ItemName": "bicycle2339541233126099.png"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 896,
+              "y": 32,
+              "z": 4000,
+              "width": 368,
+              "height": 64
+            },
+            "configName": "e7076ac8c92a9070b0a8",
+            "type": "textbox",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "paragraphs": [
+                      {
+                        "textRuns": [
+                          {
+                            "value": "Adventure Works",
+                            "textStyle": {
+                              "fontSize": "32pt"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 224,
+              "y": 16,
+              "z": 5000,
+              "width": 528,
+              "height": 80
+            },
+            "configName": "e16275a82b13c0a9eb38",
+            "type": "slicer",
+            "dataMappings": {
+              "Values": [
+                "Calendar Lookup.Date"
+              ]
+            },
+            "properties": {
+              "data": [
+                {
+                  "properties": {
+                    "endDate": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "datetime'2022-06-30T00:00:00'"
+                        }
+                      }
+                    },
+                    "mode": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Between'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "general": [
+                {
+                  "properties": {
+                    "filter": {
+                      "filter": {
+                        "Version": 2,
+                        "From": [
+                          {
+                            "Name": "c",
+                            "Entity": "Calendar Lookup",
+                            "Type": 0
+                          }
+                        ],
+                        "Where": [
+                          {
+                            "Condition": {
+                              "Comparison": {
+                                "ComparisonKind": 3,
+                                "Left": {
+                                  "Column": {
+                                    "Expression": {
+                                      "SourceRef": {
+                                        "Source": "c"
+                                      }
+                                    },
+                                    "Property": "Date"
+                                  }
+                                },
+                                "Right": {
+                                  "Literal": {
+                                    "Value": "datetime'2022-07-01T00:00:00'"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 752,
+              "y": 112,
+              "z": 6000,
+              "width": 128,
+              "height": 272
+            },
+            "configName": "9a2615de0ebeb0917194",
+            "type": "multiRowCard",
+            "dataMappings": {
+              "Values": [
+                "Calendar Lookup.Weekend",
+                "Measure Table.Total Orders",
+                "Measure Table.Total Returns"
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 896,
+              "y": 239.99999999999997,
+              "z": 7000,
+              "width": 368,
+              "height": 128
+            },
+            "configName": "47bbb8091ee956405941",
+            "type": "kpi",
+            "dataMappings": {
+              "TrendLine": [
+                "Calendar Lookup.Date Hierarchy.Start of Month"
+              ],
+              "Indicator": [
+                "Measure Table.Total Revenue"
+              ],
+              "Goal": [
+                "Measure Table.Previous Month Revenue"
+              ]
+            },
+            "properties": {
+              "indicator": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "28D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "status": [
+                {
+                  "properties": {
+                    "direction": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Negative'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 896,
+              "y": 400,
+              "z": 8000,
+              "width": 368,
+              "height": 304
+            },
+            "configName": "c9adb2fc95b561580ae7",
+            "type": "clusteredBarChart",
+            "dataMappings": {
+              "Category": [
+                "Product Categories Lookup.CategoryName"
+              ],
+              "Y": [
+                "Measure Table.Total Orders"
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 896,
+              "y": 112,
+              "z": 9000,
+              "width": 175.99999999999997,
+              "height": 112
+            },
+            "configName": "5ef86dc6520b6a0193d7",
+            "type": "kpi",
+            "dataMappings": {
+              "Indicator": [
+                "Measure Table.Total Orders"
+              ],
+              "TrendLine": [
+                "Calendar Lookup.Date Hierarchy.Start of Month"
+              ],
+              "Goal": [
+                "Measure Table.Previous Month Orders"
+              ]
+            },
+            "properties": {
+              "indicator": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "28D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "status": [
+                {
+                  "properties": {
+                    "direction": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Negative'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 1088,
+              "y": 112,
+              "z": 10000,
+              "width": 175.99999999999997,
+              "height": 112
+            },
+            "configName": "c03dbefb8069937de808",
+            "type": "kpi",
+            "dataMappings": {
+              "TrendLine": [
+                "Calendar Lookup.Date Hierarchy.Start of Month"
+              ],
+              "Indicator": [
+                "Measure Table.Total Returns"
+              ],
+              "Goal": [
+                "Measure Table.Previous Month Returns"
+              ]
+            },
+            "properties": {
+              "indicator": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "28D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "status": [
+                {
+                  "properties": {
+                    "direction": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Negative'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 224,
+              "y": 112,
+              "z": 11000,
+              "width": 512,
+              "height": 256
+            },
+            "configName": "95b2775e014ed7c50cd0",
+            "type": "treemap",
+            "dataMappings": {
+              "Values": [
+                "Measure Table.Total Orders"
+              ],
+              "Group": [
+                "Territory Lookup.Continent"
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 224,
+              "y": 400,
+              "z": 12000,
+              "width": 640,
+              "height": 304
+            },
+            "configName": "b7210a41e981a8795e4d",
+            "type": "lineChart",
+            "dataMappings": {
+              "Y": [
+                "Measure Table.Total Revenue",
+                "Measure Table.Total Profit"
+              ],
+              "Category": [
+                "Calendar Lookup.Start of Month"
+              ]
+            },
+            "properties": {
+              "lineStyles": [
+                {
+                  "properties": {
+                    "showMarker": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "showAxisTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "valueAxis": [
+                {
+                  "properties": {
+                    "showAxisTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "seriesLabels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 16,
+              "y": 560,
+              "z": 13000,
+              "width": 208.00000000000003,
+              "height": 128
+            },
+            "configName": "6748d652104400724b74",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "Measure Table.Total Profit"
+              ]
+            },
+            "properties": {
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'profits.png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "profits4021869338211024.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Normal'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Right'"
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    },
+                    "size": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "58L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "28D"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "accentBar": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 16,
+              "y": 144,
+              "z": 14000,
+              "width": 208.00000000000003,
+              "height": 128
+            },
+            "configName": "0f2c19702c5d30db60e0",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "Measure Table.Bulk Orders"
+              ]
+            },
+            "properties": {
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'inventory.png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "inventory23336820745953224.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Normal'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Right'"
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    },
+                    "size": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "58L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "28D"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "accentBar": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "totalElements": 15,
+    "totalSections": 1
+  },
+  "metadata": {
+    "version": "1.28",
+    "files": [
+      "Version",
+      "[Content_Types].xml",
+      "DiagramLayout",
+      "Report/Layout",
+      "Settings",
+      "Metadata",
+      "Report/StaticResources/SharedResources/BaseThemes/CY23SU04.json",
+      "Report/StaticResources/RegisteredResources/capital7961189836441276.png",
+      "Report/StaticResources/RegisteredResources/bicycle2339541233126099.png",
+      "Report/StaticResources/SharedResources/BuiltInThemes/Divergent.json",
+      "Report/StaticResources/RegisteredResources/order659374814818813.png",
+      "Report/StaticResources/RegisteredResources/return-box8378173624721303.png",
+      "SecurityBindings",
+      "DataModel",
+      "Report/StaticResources/RegisteredResources/profits4021869338211024.png",
+      "Report/StaticResources/RegisteredResources/inventory23336820745953224.png"
+    ],
+    "fileCount": 16
+  }
+}

@@ -136,12 +136,39 @@ See `CLAUDE.md` for detailed component documentation, environment variables, and
 
 ## Testing
 
-No automated test suite present. To verify:
+A comprehensive test suite with 60 tests covering configuration, extraction, and layout utilities.
 
-1. Run `schema.sql` against your test SQL Server instance
-2. Configure test `.env` with test database
-3. Run extractor on a small test folder with known `.pbix` files
-4. Query tables to verify metadata matches expectations
+### Running Tests
+
+Install test dependencies:
+```bash
+uv pip install -e ".[dev]"
+# or
+pip install -e ".[dev]"
+```
+
+Run all tests:
+```bash
+pytest
+```
+
+Run with coverage report:
+```bash
+pytest --cov=. --cov-report=html
+```
+
+Run specific test module:
+```bash
+pytest tests/test_config.py -v
+```
+
+### Test Coverage
+
+- **Configuration** (16 tests): Environment parsing, settings validation, connection strings
+- **Extraction** (28 tests): File hashing, JSON conversion, batch inserts, logging
+- **Layout extraction** (16 tests): Zip parsing, JSON extraction, layout analysis
+
+See `tests/README.md` for detailed test documentation and guidelines for writing new tests.
 
 ## License
 
