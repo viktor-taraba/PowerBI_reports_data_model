@@ -1,0 +1,2397 @@
+{
+  "sourceFile": "reports\\Pizza sales.pbix",
+  "fileName": "Pizza sales.pbix",
+  "layout": {
+    "theme": "AccessibleCityPark",
+    "id": 0,
+    "sections": [
+      {
+        "id": null,
+        "name": "ReportSection263bf04b0be205c03678",
+        "displayName": "Summary",
+        "filters": "[]",
+        "ordinal": 0,
+        "elements": [
+          {
+            "id": null,
+            "position": {
+              "x": 928,
+              "y": 128,
+              "z": 0,
+              "width": 175.99999999999997,
+              "height": 96
+            },
+            "configName": "d16b106ed71340ae4d7e",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "orders.Total order"
+              ]
+            },
+            "properties": {
+              "fillCustom": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "lineColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'bell.png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "bell604289379775844.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Normal'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Right'"
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    },
+                    "size": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "52L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "25D"
+                        }
+                      }
+                    },
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 1104,
+              "y": 128,
+              "z": 1000,
+              "width": 175.99999999999997,
+              "height": 96
+            },
+            "configName": "9b278101b49239108a2e",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "orders.Bulk orders"
+              ]
+            },
+            "properties": {
+              "fillCustom": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "lineColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'add.png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "add9023632618764592.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Fit'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Right'"
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "0L"
+                        }
+                      }
+                    },
+                    "size": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "52L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "25D"
+                        }
+                      }
+                    },
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 0,
+              "y": 80,
+              "z": 2000,
+              "width": 448,
+              "height": 640
+            },
+            "configName": "0edf5e22c48e5acded04",
+            "type": "pivotTable",
+            "dataMappings": {
+              "Rows": [
+                "pizza_types.name"
+              ],
+              "Values": [
+                "order_details.Total Quantity",
+                "order_details.Total Revenune"
+              ]
+            },
+            "properties": {
+              "subTotals": [
+                {
+                  "properties": {
+                    "rowSubtotals": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "columnSubtotals": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "rowHeaders": [
+                {
+                  "properties": {
+                    "bold": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10D"
+                        }
+                      }
+                    },
+                    "showExpandCollapseButtons": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "italic": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    },
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "columnHeaders": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10D"
+                        }
+                      }
+                    },
+                    "bold": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "italic": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 928,
+              "y": 0,
+              "z": 3000,
+              "width": 351.99999999999994,
+              "height": 128
+            },
+            "configName": "ba1491fcb9030a5c93bb",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "order_details.Total Revenune"
+              ]
+            },
+            "properties": {
+              "fillCustom": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "lineColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'money-tag.png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "money-tag9289171786815702.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Fill'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Right'"
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    },
+                    "size": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "58L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "labelDisplayUnits": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "1D"
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "35D"
+                        }
+                      }
+                    },
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 464,
+              "y": 400,
+              "z": 4000,
+              "width": 624,
+              "height": 304
+            },
+            "configName": "29106d729d374ed353d6",
+            "type": "columnChart",
+            "dataMappings": {
+              "Category": [
+                "pizzas.size"
+              ],
+              "Y": [
+                "order_details.Total Quantity"
+              ]
+            },
+            "properties": {
+              "labels": [
+                {
+                  "properties": {
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "30D"
+                        }
+                      }
+                    },
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "labelDisplayUnits": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "1D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0.2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "valueAxis": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "showAxisTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "showAxisTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 1104,
+              "y": 244,
+              "z": 5000,
+              "width": 175.99999999999997,
+              "height": 96
+            },
+            "configName": "dafd26c16e02572711e1",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "order_details.Total Quantity"
+              ]
+            },
+            "properties": {
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'fast-food.png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "fast-food45633210780535305.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Fill'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "accentBar": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "24D"
+                        }
+                      }
+                    },
+                    "labelDisplayUnits": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "1D"
+                        }
+                      }
+                    },
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 1104,
+              "y": 360,
+              "z": 6000,
+              "width": 175.99999999999997,
+              "height": 96
+            },
+            "configName": "7d2588b04d7d049728c0",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "order_details.Total Quantity"
+              ]
+            },
+            "properties": {
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'pizza (1).png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "pizza_(1)6613840840535836.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Fit'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "accentBar": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "24D"
+                        }
+                      }
+                    },
+                    "labelDisplayUnits": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "1D"
+                        }
+                      }
+                    },
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 1104,
+              "y": 592,
+              "z": 7000,
+              "width": 175.99999999999997,
+              "height": 96
+            },
+            "configName": "748a7d90506230949357",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "order_details.Total Quantity"
+              ]
+            },
+            "properties": {
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'pizza.png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "pizza5163067786016637.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Fit'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "size": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "48L"
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "accentBar": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "24D"
+                        }
+                      }
+                    },
+                    "labelDisplayUnits": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "1D"
+                        }
+                      }
+                    },
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 1104,
+              "y": 476,
+              "z": 8000,
+              "width": 175.99999999999997,
+              "height": 96
+            },
+            "configName": "1426f3b4c42b0b7406c9",
+            "type": "cardVisual",
+            "dataMappings": {
+              "Data": [
+                "order_details.Total Quantity"
+              ]
+            },
+            "properties": {
+              "image": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "image": {
+                      "image": {
+                        "name": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'italian-pizza-cut-into-slices.png'"
+                            }
+                          }
+                        },
+                        "url": {
+                          "expr": {
+                            "ResourcePackageItem": {
+                              "PackageName": "RegisteredResources",
+                              "PackageType": 1,
+                              "ItemName": "italian-pizza-cut-into-slices025541294614796595.png"
+                            }
+                          }
+                        },
+                        "scaling": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Fit'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "padding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "accentBar": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ],
+              "outline": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "value": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "24D"
+                        }
+                      }
+                    },
+                    "labelDisplayUnits": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "1D"
+                        }
+                      }
+                    },
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 16,
+              "y": 0,
+              "z": 9000,
+              "width": 112,
+              "height": 80
+            },
+            "configName": "c692532ee8daa90bdaeb",
+            "type": "image",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "imageUrl": {
+                      "expr": {
+                        "ResourcePackageItem": {
+                          "PackageName": "RegisteredResources",
+                          "PackageType": 1,
+                          "ItemName": "pizza-box6689347999820185.png"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 128,
+              "y": 0,
+              "z": 10000,
+              "width": 351.99999999999994,
+              "height": 64
+            },
+            "configName": "981af4ba399758eb7a67",
+            "type": "textbox",
+            "properties": {
+              "general": [
+                {
+                  "properties": {
+                    "paragraphs": [
+                      {
+                        "textRuns": [
+                          {
+                            "value": "Pizza Restaurant",
+                            "textStyle": {
+                              "fontFamily": "DIN",
+                              "fontSize": "32pt",
+                              "color": "#14482c"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 928,
+              "y": 239.99999999999997,
+              "z": 11000,
+              "width": 160,
+              "height": 160
+            },
+            "configName": "c05de3c10d8358e004eb",
+            "type": "multiRowCard",
+            "dataMappings": {
+              "Values": [
+                "orders.Day Type",
+                "orders.Total order"
+              ]
+            },
+            "properties": {
+              "card": [
+                {
+                  "properties": {
+                    "barColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "cardPadding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "20D"
+                        }
+                      }
+                    },
+                    "barWeight": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "3D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryLabels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "cardTitle": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "14D"
+                        }
+                      }
+                    },
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0.2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataLabels": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "14D"
+                        }
+                      }
+                    },
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 464,
+              "y": 80,
+              "z": 12000,
+              "width": 448,
+              "height": 288
+            },
+            "configName": "a0ad2866ba065540e042",
+            "type": "barChart",
+            "dataMappings": {
+              "Category": [
+                "orders.order_item_count (groups)"
+              ],
+              "Y": [
+                "CountNonNull(order_details.order_id)"
+              ]
+            },
+            "properties": {
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0.2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "showAxisTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "valueAxis": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "showAxisTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "30D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": null,
+        "name": "ReportSectiond349e156bd9b31827681",
+        "displayName": "Pizza Details",
+        "filters": "[{\"name\":\"Filterab82d3b1bb187c3581ca\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"pizza_types\"}},\"Property\":\"name\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"p\",\"Entity\":\"pizza_types\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"p\"}},\"Property\":\"name\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'The Classic Deluxe Pizza'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":5}]",
+        "ordinal": 1,
+        "elements": [
+          {
+            "id": null,
+            "position": {
+              "x": 224,
+              "y": 351.99999999999994,
+              "z": 0,
+              "width": 1040,
+              "height": 351.99999999999994
+            },
+            "configName": "45af0c5188896529eedd",
+            "type": "clusteredColumnChart",
+            "dataMappings": {
+              "Category": [
+                "orders.Start of Hour"
+              ],
+              "Y": [
+                "orders.Total order"
+              ]
+            },
+            "properties": {
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "showAxisTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "valueAxis": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "showAxisTitle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataPoint": [
+                {
+                  "properties": {
+                    "fill": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0.2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "10D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 48,
+              "y": 16,
+              "z": 1000,
+              "width": 496,
+              "height": 64
+            },
+            "configName": "7cebb5e7649785cb129e",
+            "type": "card",
+            "dataMappings": {
+              "Values": [
+                "Min(pizza_types.name)"
+              ]
+            },
+            "properties": {
+              "labels": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "32D"
+                        }
+                      }
+                    },
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryLabels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 2000,
+              "width": 100,
+              "height": 40
+            },
+            "configName": "39bd2089decd828a489e",
+            "type": "actionButton",
+            "properties": {
+              "icon": [
+                {
+                  "properties": {
+                    "shapeType": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'back'"
+                        }
+                      }
+                    }
+                  },
+                  "selector": {
+                    "id": "default"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 576,
+              "y": 16,
+              "z": 3000,
+              "width": 703.9999999999999,
+              "height": 112
+            },
+            "configName": "a422b33043e5a38d0800",
+            "type": "slicer",
+            "dataMappings": {
+              "Values": [
+                "orders.date"
+              ]
+            },
+            "properties": {
+              "data": [
+                {
+                  "properties": {
+                    "startDate": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "datetime'2015-01-08T00:00:00'"
+                        }
+                      }
+                    },
+                    "endDate": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "datetime'2015-12-27T00:00:00'"
+                        }
+                      }
+                    },
+                    "mode": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Between'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "general": [
+                {
+                  "properties": {
+                    "filter": {
+                      "filter": {
+                        "Version": 2,
+                        "From": [
+                          {
+                            "Name": "o",
+                            "Entity": "orders",
+                            "Type": 0
+                          }
+                        ],
+                        "Where": [
+                          {
+                            "Condition": {
+                              "And": {
+                                "Left": {
+                                  "Comparison": {
+                                    "ComparisonKind": 2,
+                                    "Left": {
+                                      "Column": {
+                                        "Expression": {
+                                          "SourceRef": {
+                                            "Source": "o"
+                                          }
+                                        },
+                                        "Property": "date"
+                                      }
+                                    },
+                                    "Right": {
+                                      "Literal": {
+                                        "Value": "datetime'2015-01-08T00:00:00'"
+                                      }
+                                    }
+                                  }
+                                },
+                                "Right": {
+                                  "Comparison": {
+                                    "ComparisonKind": 3,
+                                    "Left": {
+                                      "Column": {
+                                        "Expression": {
+                                          "SourceRef": {
+                                            "Source": "o"
+                                          }
+                                        },
+                                        "Property": "date"
+                                      }
+                                    },
+                                    "Right": {
+                                      "Literal": {
+                                        "Value": "datetime'2015-12-28T00:00:00'"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ],
+              "date": [
+                {
+                  "properties": {
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 16,
+              "y": 320,
+              "z": 4000,
+              "width": 144,
+              "height": 304
+            },
+            "configName": "f2db4cb89ed23aa5e206",
+            "type": "multiRowCard",
+            "dataMappings": {
+              "Values": [
+                "pizzas.size",
+                "Sum(pizzas.price)"
+              ]
+            },
+            "properties": {
+              "general": [
+                {
+                  "properties": {}
+                }
+              ],
+              "dataLabels": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "20D"
+                        }
+                      }
+                    },
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryLabels": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "22D"
+                        }
+                      }
+                    },
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "cardTitle": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "20D"
+                        }
+                      }
+                    },
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": -0.5
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "card": [
+                {
+                  "properties": {
+                    "barColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "barWeight": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "3D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 272,
+              "y": 152,
+              "z": 5000,
+              "width": 224,
+              "height": 144
+            },
+            "configName": "aa9569dbb6eae3e0200d",
+            "type": "card",
+            "dataMappings": {
+              "Values": [
+                "order_details.Total Revenune"
+              ]
+            },
+            "properties": {
+              "labels": [
+                {
+                  "properties": {
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 517.3333333333334,
+              "y": 152,
+              "z": 6000,
+              "width": 239.99999999999997,
+              "height": 144
+            },
+            "configName": "54afb8d1d5434c965da4",
+            "type": "card",
+            "dataMappings": {
+              "Values": [
+                "orders.Total order"
+              ]
+            },
+            "properties": {
+              "labels": [
+                {
+                  "properties": {
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 1024,
+              "y": 160,
+              "z": 7000,
+              "width": 224,
+              "height": 144
+            },
+            "configName": "e872c7477c010566bd76",
+            "type": "card",
+            "dataMappings": {
+              "Values": [
+                "order_details.Total Quantity"
+              ]
+            },
+            "properties": {
+              "labels": [
+                {
+                  "properties": {
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 16,
+              "y": 128,
+              "z": 8000,
+              "width": 160,
+              "height": 160
+            },
+            "configName": "56c566f67500234ed0ec",
+            "type": "multiRowCard",
+            "dataMappings": {
+              "Values": [
+                "orders.Day Type",
+                "orders.Total order"
+              ]
+            },
+            "properties": {
+              "card": [
+                {
+                  "properties": {
+                    "barColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "cardPadding": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "20D"
+                        }
+                      }
+                    },
+                    "barWeight": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "3D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "categoryLabels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "cardTitle": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "14D"
+                        }
+                      }
+                    },
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 1,
+                              "Percent": 0.2
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataLabels": [
+                {
+                  "properties": {
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "14D"
+                        }
+                      }
+                    },
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": null,
+            "position": {
+              "x": 778.6666666666667,
+              "y": 152,
+              "z": 9000,
+              "width": 239.99999999999997,
+              "height": 144
+            },
+            "configName": "e71140acba820ea49059",
+            "type": "card",
+            "dataMappings": {
+              "Values": [
+                "orders.Bulk orders"
+              ]
+            },
+            "properties": {
+              "labels": [
+                {
+                  "properties": {
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "ThemeDataColor": {
+                              "ColorId": 9,
+                              "Percent": 0
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "totalElements": 23,
+    "totalSections": 2
+  },
+  "metadata": {
+    "version": "1.28",
+    "files": [
+      "Version",
+      "[Content_Types].xml",
+      "DiagramLayout",
+      "Report/Layout",
+      "Settings",
+      "Metadata",
+      "Report/StaticResources/RegisteredResources/add9023632618764592.png",
+      "Report/StaticResources/RegisteredResources/bell604289379775844.png",
+      "Report/StaticResources/RegisteredResources/fast-food45633210780535305.png",
+      "Report/StaticResources/RegisteredResources/italian-pizza-cut-into-slices025541294614796595.png",
+      "Report/StaticResources/RegisteredResources/money-tag9289171786815702.png",
+      "Report/StaticResources/RegisteredResources/pizza-box6689347999820185.png",
+      "Report/StaticResources/RegisteredResources/pizza5163067786016637.png",
+      "Report/StaticResources/RegisteredResources/pizza_(1)6613840840535836.png",
+      "Report/StaticResources/SharedResources/BaseThemes/CY23SU04.json",
+      "Report/StaticResources/SharedResources/BuiltInThemes/AccessibleCityPark.json",
+      "SecurityBindings",
+      "DataModel"
+    ],
+    "fileCount": 18
+  }
+}
